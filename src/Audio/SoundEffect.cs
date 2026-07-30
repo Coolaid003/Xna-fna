@@ -168,7 +168,7 @@ namespace Microsoft.Xna.Framework.Audio
 			string.Empty,
 			buffer,
 			0,
-			buffer.Length,
+			buffer == null ? 0 : buffer.Length,
 			null,
 			1,
 			(ushort) channels,
@@ -225,6 +225,31 @@ namespace Microsoft.Xna.Framework.Audio
 			int loopStart,
 			int loopLength
 		) {
+			if (sampleRate < FAudio.FAUDIO_MIN_SAMPLE_RATE || sampleRate > FAudio.FAUDIO_MAX_SAMPLE_RATE) // XNA: sampleRate < 8000 || sampleRate > 48000
+			{
+				throw new ArgumentOutOfRangeException("sampleRate");
+			}
+			if (nChannels != 1 && nChannels != 2)
+			{
+				throw new ArgumentOutOfRangeException("channels");
+			}
+			int blockAlign = 2 * channels;
+			if (buffer == null || buffer.Length == 0 || buffer.Length % blockAlign != 0)
+			{
+				throw new ArgumentException("Ensure that the buffer length is non-zero and meets the block alignment requirements for the audio format.");
+			}
+			if (offset < 0 || offset >= buffer.Length || offset % blockAlign != 0)
+			{
+				throw new ArgumentException("Offset must be within the buffer boundaries and meet the block alignment requirements for the audio format.");
+			}
+			if (count <= 0 || offset + count < 0 || offset + count > buffer.Length || count % blockAlign != 0)
+			{
+				throw new ArgumentException("Ensure that count is valid and meets the block alignment requirements for the audio format. Offset and count must define a valid region within the buffer boundaries.");
+			}
+			if (loopStart < 0 || loopLength < 0 || loopStart + loopLength < 0 || loopStart + loopLength > count / blockAlign)
+			{
+				throw new ArgumentException("Ensure that the loop region is defined in samples and within the buffer boundaries.");
+			}
 			FAudio.FAudio_AddRef(Device().Handle);
 
 			this.name = name;
