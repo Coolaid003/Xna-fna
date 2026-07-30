@@ -233,12 +233,12 @@ namespace Microsoft.Xna.Framework.Audio
 			{
 				throw new ArgumentOutOfRangeException("channels");
 			}
-			int blockAlign = 2 * channels;
+			int blockAlign = channels * 2 /* SDL_AUDIO_BYTESIZE(SDL_AUDIO_S16) */;
 			if (buffer == null || buffer.Length == 0 || buffer.Length % blockAlign != 0)
 			{
 				throw new ArgumentException("Ensure that the buffer length is non-zero and meets the block alignment requirements for the audio format.");
 			}
-			if (offset < 0 || offset >= buffer.Length || offset % blockAlign != 0)
+			if ((uint) offset >= (uint) buffer.Length || offset % blockAlign != 0)
 			{
 				throw new ArgumentException("Offset must be within the buffer boundaries and meet the block alignment requirements for the audio format.");
 			}
