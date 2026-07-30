@@ -242,11 +242,11 @@ namespace Microsoft.Xna.Framework.Audio
 			{
 				throw new ArgumentException("Offset must be within the buffer boundaries and meet the block alignment requirements for the audio format.");
 			}
-			if (count <= 0 || offset + count < 0 || offset + count > buffer.Length || count % blockAlign != 0)
+			if (count <= 0 || (uint) (offset + count) > (uint) buffer.Length || count % blockAlign != 0)
 			{
 				throw new ArgumentException("Ensure that count is valid and meets the block alignment requirements for the audio format. Offset and count must define a valid region within the buffer boundaries.");
 			}
-			if (loopStart < 0 || loopLength < 0 || loopStart + loopLength < 0 || loopStart + loopLength > count / blockAlign)
+			if (loopStart < 0 || loopLength < 0 || (uint) (loopStart + loopLength) > (uint) (count / blockAlign))
 			{
 				throw new ArgumentException("Ensure that the loop region is defined in samples and within the buffer boundaries.");
 			}
