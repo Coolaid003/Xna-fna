@@ -233,20 +233,19 @@ namespace Microsoft.Xna.Framework.Audio
 			{
 				throw new ArgumentOutOfRangeException("channels");
 			}
-			int blockAlign = channels * 2 /* SDL_AUDIO_BYTESIZE(SDL_AUDIO_S16) */;
-			if (buffer == null || buffer.Length == 0 || buffer.Length % blockAlign != 0)
+			if (buffer == null || buffer.Length == 0 || buffer.Length % nBlockAlign != 0)
 			{
 				throw new ArgumentException("Ensure that the buffer length is non-zero and meets the block alignment requirements for the audio format.");
 			}
-			if ((uint) offset >= (uint) buffer.Length || offset % blockAlign != 0)
+			if ((uint) offset >= (uint) buffer.Length || offset % nBlockAlign != 0)
 			{
 				throw new ArgumentException("Offset must be within the buffer boundaries and meet the block alignment requirements for the audio format.");
 			}
-			if (count <= 0 || (uint) (offset + count) > (uint) buffer.Length || count % blockAlign != 0)
+			if (count <= 0 || (uint) (offset + count) > (uint) buffer.Length || count % nBlockAlign != 0)
 			{
 				throw new ArgumentException("Ensure that count is valid and meets the block alignment requirements for the audio format. Offset and count must define a valid region within the buffer boundaries.");
 			}
-			if (loopStart < 0 || loopLength < 0 || (uint) (loopStart + loopLength) > (uint) (count / blockAlign))
+			if (loopStart < 0 || loopLength < 0 || (uint) (loopStart + loopLength) > (uint) (count / nBlockAlign))
 			{
 				throw new ArgumentException("Ensure that the loop region is defined in samples and within the buffer boundaries.");
 			}
