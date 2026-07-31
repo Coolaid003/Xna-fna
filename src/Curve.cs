@@ -313,7 +313,7 @@ namespace Microsoft.Xna.Framework
 					}
 					else
 					{
-						key.TangentOut = vn * ((p1 - p) / (p1 - p0));
+						key.TangentOut = vn * Math.Abs(p1 - p) / (p1 - p0);
 					}
 					break;
 				default:
